@@ -1,9 +1,10 @@
 from app import mysql
+import MySQLdb.cursors
 
 
 # Funcion para consultar todo
 def selectAll():
-    cursor = mysql.connection.cursor()
+    cursor = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
     cursor.execute("SELECT * FROM tb_alumnos WHERE state = 1")
     consulta = cursor.fetchall()
     cursor.close()
@@ -12,7 +13,7 @@ def selectAll():
 
 # Funcion para insertar
 def insertEstudiante(nombre, carrera):
-    cursor = mysql.connection.cursor()
+    cursor = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
     cursor.execute(
         "INSERT INTO tb_alumnos(nombre, carrera, state) VALUES (%s, %s, 1)",
         (nombre, carrera)
